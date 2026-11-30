@@ -8,14 +8,16 @@ a public hotel-booking API made for testers, and wrote 9 checks covering booking
 
 **Run on 30 Nov 2026: all 9 checks passed in about 15 seconds, and the run found 3 bugs in the API.**
 
+**[See the full test report in your browser](https://hgupta792.github.io/java-api-starter-template-tests-showcase/report/)**: no download, no setup.
+
 | If you are... | Start here |
 |---|---|
 | **A QA engineer or developer** who wants the same setup for your own API | [Get the starter on Gumroad](https://guptaverse306.gumroad.com/l/java-api-automation-starter) |
 | **A product owner, manager or founder** who wants this done for your product | [ReleaseOak](https://releaseoak.com) can set it up for your team: [contact us](https://releaseoak.com/contact/) |
 
-![The test report: 9 checks, all passed, each with the request and response it checked](report/report-dashboard.png)
+[![The test report: 9 checks, all passed, each with the request and response it checked](report/report-dashboard.png)](https://hgupta792.github.io/java-api-starter-template-tests-showcase/report/)
 
-*The test report. Each check lists the calls it made and what came back. Passwords are hidden as `***`.*
+*The test report (click the picture to open it). Each check lists the calls it made and what came back. Passwords are hidden as `***`.*
 
 ---
 
@@ -44,8 +46,9 @@ trouble for the apps and people using it.
 | 8 | Wrong password | A wrong password does not get access | Passed |
 | 9 | Incomplete booking | A booking with missing details is not accepted | Passed |
 
-The full report is in [`report/index.html`](report/index.html). GitHub shows HTML files as code,
-so download the file and open it in your browser to see it as a page.
+**[Open the full report](https://hgupta792.github.io/java-api-starter-template-tests-showcase/report/)**: click any check
+on the left to see the calls it made and the answers it got. (The report file itself is
+[`report/index.html`](report/index.html) in this repository.)
 
 ## What is in this repository
 
