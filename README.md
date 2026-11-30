@@ -27,7 +27,7 @@ GitHub shows HTML files as source code).
 | Base API client, base test, config loader (`-D` flags, env vars, `test.properties`), auth token handling, JSON test-data loader | Starter (not in this repo) | 5 | part of 455 |
 | HTML report (Extent), JUnit 5 listener, optional HTTP logging with masking, response assertions | Starter (not in this repo) | 4 | part of 455 |
 | Maven build (`pom.xml`: JUnit 5, REST Assured, Jackson, ExtentReports, Lombok) | Starter (not in this repo) | 1 | 71 |
-| **Booking API layer** | **Added for this showcase (this repo)** | **8 Java + 1 JSON** | **379 Java + 16 JSON** |
+| **Booking API layer** | **Added for this showcase (this repo)** | **8 Java + 2 settings/data** | **379 Java + 39 settings/data** |
 
 Files added, in `demo-layer/src/test/java/api/`:
 
@@ -42,10 +42,10 @@ Files added, in `demo-layer/src/test/java/api/`:
 | `data/BookingDataBuilder.java` | 35 | Valid, updated and incomplete bookings from the JSON test data |
 | `tests/BookingAPITests.java` | 157 | The 9 checks below |
 | `../resources/testSpecificData.json` | 16 | Test data: Restful Booker's published demo login and one sample booking |
+| `../resources/test.properties` | 23 | Settings that point the starter at Restful Booker |
 
-No framework file was changed. The API-specific settings (base URL, cookie-based token,
-`Accept` header, report logging) are passed as `-D` flags at run time, which is how the
-starter is meant to be pointed at a new API.
+No framework file was changed. Pointing the starter at a new API is done with settings
+in `test.properties` (base URL, cookie-based token, `Accept` header, report logging), not code changes.
 
 ---
 
@@ -77,20 +77,22 @@ a QA engineer would raise with the API's owners:
 ## How to run it (if you own the starter)
 
 1. Unzip the starter (v1.1 or later).
-2. Copy `demo-layer/src/test/java/api/...` into the same folders of the starter.
-3. Add the `adminLogin` and `booking` entries from `demo-layer/src/test/resources/testSpecificData.json`
-   to the starter's `src/test/resources/testSpecificData.json`.
+2. Copy the `src` folder from `demo-layer/` over the starter's `src` folder. When asked, replace
+   `test.properties` and `testSpecificData.json` (they point the starter at Restful Booker).
+3. Delete the starter's own example test, `src/test/java/api/tests/UsersAPITests.java`
+   (it tests a different demo API, so it would fail against Restful Booker).
 4. Run from the starter folder:
 
 ```
-mvn test -Dtest=BookingAPITests -Dbase.url=https://restful-booker.herokuapp.com -Dauth.default.login=false -Dauth.header.name=Cookie -Dauth.header.prefix=token= -Daccept.header=application/json -Dreport.http.log=full "-Denvironment=Restful Booker (public practice API)"
+mvn test
 ```
 
+   or open the folder in VS Code or IntelliJ and press Run on `BookingAPITests`. No extra settings needed.
 5. Open `target/extent-reports/index.html`.
 
-What the flags do:
+All settings live in `src/test/resources/test.properties`:
 
-| Flag | Why |
+| Setting | Why |
 |---|---|
 | `base.url` | Point the starter at Restful Booker |
 | `auth.default.login=false` | Skip the starter's example login; this API logs in through `/auth` |
@@ -98,6 +100,8 @@ What the flags do:
 | `accept.header=application/json` | Restful Booker needs it; the starter does not send it unless asked |
 | `report.http.log=full` | Put request and response bodies in the report, with `password` and `token` values masked as `***` |
 | `environment` | Label shown in the report |
+
+Any setting can be overridden for one run with `-Dkey=value` (for example `mvn test -Dreport.http.log=none`).
 
 The login uses Restful Booker's public demo account by default. To use other credentials,
 set `AUTH_USERNAME` and `AUTH_PASSWORD` as environment variables (or `-Dauth.username` /
