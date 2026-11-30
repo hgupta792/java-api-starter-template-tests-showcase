@@ -1,0 +1,16 @@
+{
+    "adminLogin": {
+        "username": "admin",
+        "password": "password123"
+    },
+
+    "booking": {
+        "firstname": "Asha",
+        "lastname": "Verma",
+        "totalprice": "180",
+        "depositpaid": "true",
+        "checkin": "2027-01-10",
+        "checkout": "2027-01-12",
+        "additionalneeds": "Breakfast"
+    }
+}
